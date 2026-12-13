@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.empoweredinvestormarketplace/eim",
+  "title": "Empowered Investor Marketplace",
+  "description": "Search investment property listings, run pro formas and manage hot sheets.",
+  "version": "1.0.0",
+  "websiteUrl": "https://empoweredinvestormarketplace.com/app/connect-ai",
+  "repository": {
+    "url": "https://github.com/empowered-investor-marketplace/eim-mcp",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://empoweredinvestormarketplace.com/app/mcp"
+    }
+  ]
+}

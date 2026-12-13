@@ -1,0 +1,8 @@
+{
+  "servers": {
+    "eim": {
+      "type": "http",
+      "url": "https://empoweredinvestormarketplace.com/app/mcp"
+    }
+  }
+}

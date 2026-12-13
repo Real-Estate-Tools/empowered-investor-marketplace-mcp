@@ -1,0 +1,18 @@
+{
+  "name": "eim-marketplace",
+  "description": "Empowered Investor Marketplace connector and skills for Claude Code",
+  "owner": {
+    "name": "Empowered Investor Marketplace",
+    "url": "https://empoweredinvestormarketplace.com"
+  },
+  "plugins": [
+    {
+      "name": "eim",
+      "source": "./",
+      "description": "Search investment property listings, run pro formas and manage hot sheets from Empowered Investor Marketplace.",
+      "version": "1.0.0",
+      "category": "real-estate",
+      "tags": ["real-estate", "investing", "mcp"]
+    }
+  ]
+}
