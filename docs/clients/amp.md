@@ -40,5 +40,6 @@ Install into `.agents/skills/` in the project (can be committed), or globally wi
 - **Skill not found:** confirm the folder name equals the `name` in `SKILL.md`.
 - **Stale credentials:** `amp mcp oauth logout eim`.
 
-Last checked against official docs: 2026-12-13
 Sources: [Amp MCP](https://ampcode.com/docs/customize/mcp), [Amp skills](https://ampcode.com/docs/customize/skills)
+
+Verified 2026-12-15 against https://ampcode.com/docs/customize/mcp (CIMD with DCR fallback; `localhost:8976/oauth/callback` is listed only for manual OAuth client registration)

@@ -50,5 +50,6 @@ The upload article names the file `skill.md`; the repo files are `SKILL.md`. Whe
 - **Asked to sign in again:** approvals expire after 90 days unused, or after you disconnect in Connected Apps. Click **Connect** again.
 - **Team or Enterprise member cannot find the connector:** an Owner must add it in Organization settings first.
 
-Last checked against official docs: 2026-12-13
 Sources: [Custom connectors using remote MCP](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp), [Use skills in Claude](https://support.claude.com/en/articles/12512180-use-skills-in-claude)
+
+Verified 2026-12-15 against (not re-verified on 2026-12-15; last checked 2026-12-13 against the sources listed above)

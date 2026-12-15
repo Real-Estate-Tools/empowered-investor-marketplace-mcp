@@ -3,10 +3,10 @@
   "name": "com.empoweredinvestormarketplace/eim",
   "title": "Empowered Investor Marketplace",
   "description": "Search investment property listings, run pro formas and manage hot sheets.",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "websiteUrl": "https://empoweredinvestormarketplace.com/app/connect-ai",
   "repository": {
-    "url": "https://github.com/empowered-investor-marketplace/eim-mcp",
+    "url": "https://github.com/Real-Estate-Tools/empowered-investor-marketplace-mcp",
     "source": "github"
   },
   "remotes": [

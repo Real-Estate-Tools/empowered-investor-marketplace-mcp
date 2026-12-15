@@ -15,7 +15,18 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Check contract, skills, docs and manifests
+      - name: Unit tests for the scripts
+        run: python3 -I tests/test_scripts.py
+      - name: Check contract, skills (SKILL.md frontmatter), docs, manifests, versions and repository URL
         run: python3 -I scripts/check_contract.py
-      - name: Package skills
+      - name: Package skills (deterministic zips)
         run: python3 -I scripts/package_skills.py
+      - name: Validate server.json against the MCP Registry schema (2025-12-11)
+        run: |
+          python3 -m pip install --quiet check-jsonschema
+          check-jsonschema --schemafile https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json server.json
+      - name: Parse every JSON manifest
+        run: |
+          for f in .mcp.json .cursor/mcp.json .vscode/mcp.json gemini-extension.json server.json .claude-plugin/plugin.json .claude-plugin/marketplace.json; do
+            python3 -I -m json.tool "$f" > /dev/null
+          done

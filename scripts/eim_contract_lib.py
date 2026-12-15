@@ -41,9 +41,18 @@ def tools(contract: dict) -> dict:
     return {tool["name"]: tool for tool in contract["tools"]}
 
 
+# A period after one of these is not a sentence end ("e.g.", "i.e.", "etc.", "vs.", "approx.", "incl.").
+_ABBREVIATION_END = re.compile(r"(?:\b(?:e\.g|i\.e|etc|vs|approx|incl)|\b[a-z])\.$", re.I)
+
+
 def _first_sentence(text: str) -> str:
-    match = re.match(r"(.+?\.)(\s|$)", text)
-    return match.group(1) if match else text
+    """Return text up to the first period that ends a sentence, skipping common abbreviations."""
+    for match in re.finditer(r"\.(?=\s|$)", text):
+        head = text[: match.end()]
+        if _ABBREVIATION_END.search(head):
+            continue
+        return head
+    return text
 
 
 def _cell(text: str) -> str:

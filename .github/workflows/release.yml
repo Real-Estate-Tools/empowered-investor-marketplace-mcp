@@ -1,0 +1,84 @@
+name: Release
+
+# Runs when a version tag such as v1.1.0 is pushed.
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+env:
+  MCP_PUBLISHER_VERSION: v1.8.1 # update deliberately; see docs/publishing.md
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Tag must match the manifest versions
+        run: |
+          tag="${GITHUB_REF_NAME#v}"
+          for f in server.json gemini-extension.json .claude-plugin/plugin.json; do
+            version="$(python3 -I -c 'import json,sys; print(json.load(open(sys.argv[1]))["version"])' "$f")"
+            [ "$version" = "$tag" ] || { echo "$f version $version does not match tag $tag"; exit 1; }
+          done
+      - run: python3 -I tests/test_scripts.py
+      - run: python3 -I scripts/check_contract.py
+      - name: Validate server.json against the MCP Registry schema (2025-12-11)
+        run: |
+          python3 -m pip install --quiet check-jsonschema
+          check-jsonschema --schemafile https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json server.json
+
+  github-release:
+    needs: verify
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build deterministic skill zips
+        run: python3 -I scripts/package_skills.py
+      - name: Create the GitHub release and attach the zips
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" dist/*.zip --title "$GITHUB_REF_NAME" --generate-notes
+
+  mcp-registry:
+    needs: verify
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install cosign
+        uses: sigstore/cosign-installer@6f9f17788090df1f26f669e9d70d6ae9567deba6 # v4.1.2
+      - name: Download and verify mcp-publisher
+        run: |
+          set -euo pipefail
+          os="$(uname -s | tr '[:upper:]' '[:lower:]')"
+          arch="$(uname -m | sed 's/x86_64/amd64/;s/aarch64/arm64/')"
+          archive="mcp-publisher_${os}_${arch}.tar.gz"
+          base_url="https://github.com/modelcontextprotocol/registry/releases/download/${MCP_PUBLISHER_VERSION}"
+          curl --fail --location --silent --show-error --output "$archive" "$base_url/$archive"
+          curl --fail --location --silent --show-error --output "$archive.sigstore.json" "$base_url/$archive.sigstore.json"
+          cosign verify-blob \
+            --bundle "$archive.sigstore.json" \
+            --certificate-identity "https://github.com/modelcontextprotocol/registry/.github/workflows/release.yml@refs/tags/${MCP_PUBLISHER_VERSION}" \
+            --certificate-oidc-issuer "https://token.actions.githubusercontent.com" \
+            "$archive"
+          tar xzf "$archive" mcp-publisher
+          rm -f "$archive" "$archive.sigstore.json"
+      - name: Log in with HTTP domain authentication
+        # EIM serves /.well-known/mcp-registry-auth from the app (env MCP_REGISTRY_AUTH_PUBLIC_KEY).
+        env:
+          MCP_REGISTRY_PRIVATE_KEY: ${{ secrets.MCP_REGISTRY_PRIVATE_KEY }}
+        run: ./mcp-publisher login http --domain empoweredinvestormarketplace.com --private-key "$MCP_REGISTRY_PRIVATE_KEY"
+      - name: Publish server.json
+        run: ./mcp-publisher publish

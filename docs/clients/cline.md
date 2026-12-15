@@ -4,8 +4,8 @@ Cline supports remote MCP servers over Streamable HTTP in its IDE extensions and
 
 ## Requirements
 
-- The Cline extension or CLI. Plan limits: none documented on the page checked.
-- OAuth: the docs mention OAuth only as an "Authorize OAuth" action in the CLI MCP wizard ("run or rerun browser authorization for a remote server"). OAuth in the IDE extension, redirect handling and dynamic registration are not confirmed in official docs as of 2026-12-13.
+- The Cline extension or CLI.
+- OAuth: Cline's remote-server page mentions OAuth only as an **Authorize OAuth** action in the CLI MCP wizard ("run or rerun browser authorization for a remote server"). OAuth in the IDE extension and its loopback callback ports are not documented on the pages checked. (Earlier research reported callback ports 1456 to 1461; no Cline page or search result confirmed it, so treat it as unverified. If your firewall blocks local ports, allow loopback in that range.)
 
 ## Connect
 
@@ -32,7 +32,7 @@ Use **Authorize OAuth** on the server (CLI wizard). A browser opens at EIM: log 
 
 ## Skills
 
-Skills and rules for Cline are not covered on the page checked and not confirmed. Fallback: paste `SKILL.md` content into Cline's custom instructions or a rules file.
+Not covered on the pages checked. Fallback: paste `SKILL.md` content into Cline's custom instructions or a rules file.
 
 ## Troubleshooting
 
@@ -40,5 +40,5 @@ Skills and rules for Cline are not covered on the page checked and not confirmed
 - **No OAuth action:** update Cline, or try the CLI.
 - **Tools not shown:** toggle the server off and on, then check the server list for errors.
 
-Last checked against official docs: 2026-12-13
-Sources: [Connecting to a remote server](https://docs.cline.bot/mcp/connecting-to-a-remote-server)
+Verified 2026-12-15 against https://docs.cline.bot/mcp/connecting-to-a-remote-server
+Verified 2026-12-15 against https://docs.cline.bot/mcp/mcp-overview

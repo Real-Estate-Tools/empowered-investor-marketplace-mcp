@@ -4,19 +4,24 @@ VS Code connects to remote MCP servers for Copilot agent mode.
 
 ## Requirements
 
-- VS Code with GitHub Copilot. Organization policy can restrict MCP; plan and policy details are not confirmed in the pages checked.
+- VS Code with GitHub Copilot. Organization policy can restrict MCP.
 - A browser on the same computer for the OAuth flow.
-- Config formats are in transition. Current docs say the native Copilot format (`.mcp.json` at the workspace root with `mcpServers`, or `~/.copilot/mcp-config.json`) is recommended for new setups, and the editor-managed `.vscode/mcp.json` (`servers` key) is the deprecated Local harness, scheduled for removal in February 2027. This repo ships `.vscode/mcp.json` because it is still widely used; the root `.mcp.json` also works for the native format if you enable the experimental `chat.mcp.workspaceRootConfig.enabled` setting (not tested here).
 
 ## Connect
 
-Guided: run **Chat: Open Customizations**, choose **MCP Servers**, **Add Server (+)**, pick **HTTP**, enter the URL and the ID `eim`.
+Config files, current first (from the VS Code MCP configuration reference):
 
-File: `.vscode/mcp.json`:
+| File | Use |
+| --- | --- |
+| `.mcp.json` at the workspace root, top-level `mcpServers` | Workspace config shared with your team (the current native Copilot format). Guided setup offers it when the experimental setting `chat.mcp.workspaceRootConfig.enabled` is on. |
+| `$COPILOT_HOME/mcp-config.json`, or `~/.copilot/mcp-config.json` | User config for all workspaces. |
+| `.vscode/mcp.json`, top-level `servers` | Older, editor-managed location of the **deprecated Local harness**, scheduled for removal in February 2027. Do not use it for new setups. |
+
+Native format (workspace `.mcp.json` or user file):
 
 ```json
 {
-  "servers": {
+  "mcpServers": {
     "eim": {
       "type": "http",
       "url": "https://empoweredinvestormarketplace.com/app/mcp"
@@ -25,21 +30,24 @@ File: `.vscode/mcp.json`:
 }
 ```
 
-Do not add an `oauth.clientId`; VS Code registers itself.
+This repo ships both `.mcp.json` and the older `.vscode/mcp.json` (with `servers`) so either harness works until the old one is removed. Do not add an `oauth.clientId`; VS Code registers itself.
 
 ## Sign In
 
-On first connection VS Code opens a browser. For servers other than GitHub and Microsoft Entra, VS Code tries a configured client ID, a saved registration, then a Client ID Metadata Document (client ID `https://vscode.dev/oauth/client-metadata.json`, redirects `http://127.0.0.1:33418/` and `https://vscode.dev/redirect`), and EIM supports CIMD and DCR. Log in or sign up, then click **Approve**.
+On first connection VS Code opens a browser. For servers other than GitHub and Microsoft Entra, VS Code tries a configured client ID, a saved registration, then a Client ID Metadata Document, and EIM supports CIMD and Dynamic Client Registration (DCR). Log in or sign up, then click **Approve**.
 
 ## Skills
 
-Where VS Code stores Agent Skills is not confirmed in the pages fetched (the docs page for it could not be read). Fallback: paste `SKILL.md` content into a Copilot custom instructions file or a chat prompt file.
+In the editor you create an Agent Skill in the **Workspace** (shared with the project) or **User** (all your workspaces) location. The exact folder names depend on the agent harness and were not printed on the page checked; see the "Skill locations" part of the VS Code Agent Skills reference. Fallback: paste `SKILL.md` content into a Copilot custom instructions file.
 
 ## Troubleshooting
 
-- **Server not listed:** check which config format your VS Code build reads; try the guided flow.
-- **Auth window blocked:** allow VS Code to open the browser; port 33418 on loopback must be free.
+- **Server not listed:** check which config format your VS Code build reads; try the guided flow (**Chat: Open Customizations**, **MCP Servers**).
+- **Auth window blocked:** allow VS Code to open the browser; the loopback callback port must be free.
 - **Copilot sessions do not share credentials with other clients:** sign in once per client.
 
-Last checked against official docs: 2026-12-13
-Sources: [MCP servers in VS Code](https://code.visualstudio.com/docs/copilot/customization/mcp-servers), [MCP configuration reference](https://code.visualstudio.com/docs/agents/reference/mcp-configuration), [MCP extension guide](https://code.visualstudio.com/api/extension-guides/ai/mcp)
+The Sign In paragraph (CIMD client ID `https://vscode.dev/oauth/client-metadata.json`) is from the 2026-12-13 check and was not re-fetched.
+
+Verified 2026-12-15 against https://code.visualstudio.com/docs/agents/reference/mcp-configuration
+Verified 2026-12-15 against https://code.visualstudio.com/docs/copilot/customization/mcp-servers
+Verified 2026-12-15 against https://code.visualstudio.com/docs/copilot/customization/agent-skills

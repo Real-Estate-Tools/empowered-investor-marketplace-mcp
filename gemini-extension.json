@@ -1,6 +1,6 @@
 {
   "name": "eim",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Search investment property listings, run pro formas and manage hot sheets from Empowered Investor Marketplace.",
   "contextFileName": "GEMINI.md",
   "mcpServers": {

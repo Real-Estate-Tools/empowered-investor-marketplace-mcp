@@ -46,5 +46,6 @@ The Skills platform extension is enabled by default and loads built-in and files
 - **Wrong key:** config uses `uri`, while deeplinks use `url`.
 - **Browser flow fails:** set `GOOSE_OAUTH_CALLBACK_PORT` and retry.
 
-Last checked against official docs: 2026-12-13
 Sources: [Using extensions](https://goose-docs.ai/docs/getting-started/using-extensions)
+
+Verified 2026-12-15 against https://goose-docs.ai/docs/getting-started/using-extensions

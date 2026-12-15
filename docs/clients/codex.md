@@ -41,5 +41,6 @@ Codex reads skills from `$REPO_ROOT/.agents/skills` (and `$CWD/.agents/skills` u
 - **Remote or SSH machine:** use `--no-browser`.
 - **Need to re-authenticate:** run `codex mcp login eim` again.
 
-Last checked against official docs: 2026-12-13
 Sources: [Codex MCP](https://learn.chatgpt.com/docs/extend/mcp?surface=cli) (redirected from developers.openai.com/codex/mcp), [Codex skills](https://learn.chatgpt.com/docs/build-skills.md)
+
+Verified 2026-12-15 against https://learn.chatgpt.com/docs/extend/mcp?surface=cli

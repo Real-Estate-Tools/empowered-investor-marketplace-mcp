@@ -56,5 +56,6 @@ If the client supports the Agent Skills format, copy the four `skills/eim-*` fol
 - **Tools list empty:** confirm the transport is Streamable HTTP and the URL ends with `/app/mcp`.
 - **Write tools:** `create_hot_sheet` and `update_hot_sheet` change saved hot sheets; require confirmation in the client if it allows.
 
-Last checked against official docs: 2026-12-13
 Sources: [MCP client registration (CIMD)](https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization/client-registration), [Connect page](https://empoweredinvestormarketplace.com/app/connect-ai)
+
+Verified 2026-12-15 against (generic guidance, no vendor page; protocol facts match the EIM contract)

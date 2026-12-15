@@ -17,5 +17,6 @@ This repo is the public connector for the Empowered Investor Marketplace (EIM) M
 ## Checks
 
 - `python3 -I scripts/check_contract.py` (add `--backend` when the backend is available) must pass before every commit. CI runs it on every push.
+- `python3 -I tests/test_scripts.py` runs the script unit tests (CI runs it too).
 - Scripts use the Python 3 standard library only.
 - US English; Title Case headings.

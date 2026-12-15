@@ -10,7 +10,7 @@
       "name": "eim",
       "source": "./",
       "description": "Search investment property listings, run pro formas and manage hot sheets from Empowered Investor Marketplace.",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "category": "real-estate",
       "tags": ["real-estate", "investing", "mcp"]
     }

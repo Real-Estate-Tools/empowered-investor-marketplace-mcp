@@ -1,16 +1,27 @@
 {
   "name": "eim",
   "displayName": "Empowered Investor Marketplace",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Search investment property listings, run pro formas and manage hot sheets from Empowered Investor Marketplace.",
   "author": {
     "name": "Empowered Investor Marketplace",
     "url": "https://empoweredinvestormarketplace.com"
   },
   "homepage": "https://empoweredinvestormarketplace.com/app/connect-ai",
-  "repository": "https://github.com/empowered-investor-marketplace/eim-mcp",
+  "repository": "https://github.com/Real-Estate-Tools/empowered-investor-marketplace-mcp",
+  "icon": "./assets/icon.png",
+  "documentationUrl": "https://empoweredinvestormarketplace.com/app/connect-ai",
+  "supportUrl": "https://empoweredinvestormarketplace.com/app/support",
+  "privacyPolicyUrl": "https://empoweredinvestormarketplace.com/app/privacy",
+  "termsOfServiceUrl": "https://empoweredinvestormarketplace.com/app/terms",
   "license": "MIT",
-  "keywords": ["real-estate", "investing", "pro-forma", "listings", "mcp"],
+  "keywords": [
+    "real-estate",
+    "investing",
+    "pro-forma",
+    "listings",
+    "mcp"
+  ],
   "mcpServers": {
     "eim": {
       "type": "http",

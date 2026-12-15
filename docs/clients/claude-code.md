@@ -12,18 +12,18 @@ Claude Code can connect to EIM two ways: install this repo's plugin (connector p
 Option A, plugin (recommended). In a Claude Code session:
 
 ```text
-/plugin marketplace add empowered-investor-marketplace/eim-mcp
+/plugin marketplace add Real-Estate-Tools/empowered-investor-marketplace-mcp
 /plugin install eim@eim-marketplace
 ```
 
 Or from your shell:
 
 ```bash
-claude plugin marketplace add empowered-investor-marketplace/eim-mcp
+claude plugin marketplace add Real-Estate-Tools/empowered-investor-marketplace-mcp
 claude plugin install eim@eim-marketplace
 ```
 
-The owner/repo above is the planned location and is to be confirmed (see [publishing.md](../publishing.md)). Run `/reload-plugins` if the tools do not appear.
+Run `/reload-plugins` if the tools do not appear.
 
 Option B, MCP server only:
 
@@ -61,5 +61,7 @@ The plugin loads the `skills/` folder, and the skills appear as `/eim:<skill>` (
 - **`claude -p` runs say the server needs auth:** sign in first with `/mcp` or `claude mcp login eim`, then start the run.
 - **Plugin not found:** check `/plugin marketplace list` and the `owner/repo` you added; the marketplace name is `eim-marketplace`.
 
-Last checked against official docs: 2026-12-13
 Sources: [Claude Code MCP](https://code.claude.com/docs/en/mcp), [Install plugins](https://code.claude.com/docs/en/plugins/install.md), [Create a marketplace](https://code.claude.com/docs/en/plugin-marketplaces), [Plugin manifest reference](https://code.claude.com/docs/en/plugins-reference), [Marketplace reference](https://code.claude.com/docs/en/plugins/marketplace-reference.md)
+
+Verified 2026-12-15 against https://code.claude.com/docs/en/mcp (first 100,000 characters; `claude mcp add --transport http`, `type` required, `/mcp`, `claude mcp login`, `--no-browser`)
+Verified 2026-12-15 against https://code.claude.com/docs/en/plugins-reference (plugin manifest)

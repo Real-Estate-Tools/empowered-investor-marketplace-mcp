@@ -32,7 +32,16 @@ MANIFESTS = [
     "server.json",
     ".claude-plugin/plugin.json",
 ]
-VERSIONED = [".claude-plugin/plugin.json", "server.json", "gemini-extension.json"]
+VERSIONED = [".claude-plugin/plugin.json", ".claude-plugin/marketplace.json", "server.json", "gemini-extension.json"]
+REPO_URL = "https://github.com/Real-Estate-Tools/empowered-investor-marketplace-mcp"
+# Any reference to a GitHub repository of this project (by URL or owner/repo shorthand) must be REPO_URL.
+PROJECT_REPO_RE = re.compile(
+    r"(?:https?://github\.com/(?P<url>[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]*(?:eim|empowered)[A-Za-z0-9_.-]*))"
+    r"|(?<![\w./:-])(?P<short>[A-Za-z0-9][A-Za-z0-9_-]*/(?:eim-mcp|empowered-investor-marketplace(?:-mcp)?))(?![\w/-]|\.[a-z])",
+    re.I,
+)
+CANONICAL_SLUG = REPO_URL.rsplit("github.com/", 1)[1].lower()
+TEXT_SUFFIXES = {".md", ".json", ".yml", ".yaml", ".toml", ".py", ".txt"}
 SKILLS = ["eim-property-search", "eim-property-proforma", "eim-hot-sheet-builder", "eim-compare-properties"]
 
 
@@ -57,6 +66,24 @@ def _frontmatter(text: str) -> dict:
             key, value = line.split(":", 1)
             fields[key.strip()] = value.strip().strip('"')
     return fields
+
+
+def foreign_repo_urls(text: str) -> list[str]:
+    """Return references to this project's GitHub repository that are not the canonical one."""
+    found = []
+    for match in PROJECT_REPO_RE.finditer(text):
+        slug = re.sub(r"(\.git)?[.,;:)\]]*$", "", match.group("url") or match.group("short")).lower()
+        if slug != CANONICAL_SLUG:
+            found.append(match.group(0))
+    return found
+
+
+def _version_of(data: dict):
+    """The version of a manifest; for marketplace.json, the version of its plugin entries (all must agree)."""
+    if "plugins" in data:
+        versions = {plugin.get("version") for plugin in data["plugins"]}
+        return versions.pop() if len(versions) == 1 else sorted(map(str, versions))
+    return data.get("version")
 
 
 def check(backend: Path | None) -> list[str]:
@@ -132,7 +159,7 @@ def check(backend: Path | None) -> list[str]:
             path = root / rel
             if path.is_file():
                 try:
-                    found = json.loads(path.read_text(encoding="utf-8")).get("version")
+                    found = _version_of(json.loads(path.read_text(encoding="utf-8")))
                 except ValueError:
                     continue
                 if found != version:
@@ -140,6 +167,38 @@ def check(backend: Path | None) -> list[str]:
         notes = changelog.read_text(encoding="utf-8")
         if f"contract {contract['contractVersion']}" not in notes:
             problems.append(f"CHANGELOG.md does not mention contract {contract['contractVersion']}")
+
+    for path in sorted(root.rglob("*")):
+        rel = path.relative_to(root)
+        if (
+            path.is_file()
+            and path.suffix in TEXT_SUFFIXES
+            and not {".git", "dist", "__pycache__"} & set(rel.parts)
+            and rel.name != "check_contract.py"
+            and rel.parts[0] != "tests"
+        ):
+            for bad in foreign_repo_urls(path.read_text(encoding="utf-8")):
+                problems.append(f"{rel}: repository reference '{bad}' is not {REPO_URL}")
+
+    if (root / "CLAUDE.md").exists():
+        problems.append("CLAUDE.md at the plugin root fails 'claude plugin validate --strict'; keep it at .claude/CLAUDE.md")
+    if not (root / ".claude" / "CLAUDE.md").is_file():
+        problems.append(".claude/CLAUDE.md is missing")
+    plugin_path = root / ".claude-plugin" / "plugin.json"
+    if plugin_path.is_file():
+        plugin = json.loads(plugin_path.read_text(encoding="utf-8"))
+        for field in ("homepage", "repository", "icon", "documentationUrl", "supportUrl", "privacyPolicyUrl", "termsOfServiceUrl"):
+            if not plugin.get(field):
+                problems.append(f".claude-plugin/plugin.json is missing '{field}'")
+        if plugin.get("repository") != REPO_URL:
+            problems.append(f".claude-plugin/plugin.json repository must be {REPO_URL}")
+        if plugin.get("icon") and not (root / plugin["icon"]).is_file():
+            problems.append(f".claude-plugin/plugin.json icon {plugin['icon']} does not exist")
+    server_path = root / "server.json"
+    if server_path.is_file():
+        server = json.loads(server_path.read_text(encoding="utf-8"))
+        if server.get("repository", {}).get("url") != REPO_URL:
+            problems.append(f"server.json repository.url must be {REPO_URL}")
 
     for skill in SKILLS:
         path = root / "skills" / skill / "SKILL.md"

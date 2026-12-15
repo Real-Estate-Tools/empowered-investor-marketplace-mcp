@@ -1,9 +1,14 @@
 # Troubleshooting
 
+## Error Pages Show a Reference
+
+When EIM's sign-in or connect page shows an error, it also shows a **Reference** code. Copy it into your message to [EIM support](https://empoweredinvestormarketplace.com/app/support) so the connection attempt can be found. Do not send tokens or codes.
+
 ## The App Says It Cannot Connect
 
 - Check the URL is exactly `https://empoweredinvestormarketplace.com/app/mcp`.
 - The client must support remote MCP servers over Streamable HTTP with OAuth. See the [client guides](clients/README.md).
+- Apps register in one of two ways, and EIM supports both: a Client ID Metadata Document (CIMD, for example ChatGPT, Claude and VS Code) or Dynamic Client Registration (DCR). Sign-in always uses PKCE (S256) and the scopes `listings:read`, `hotsheets:read` and `hotsheets:write`. If a client lets you type a client ID or secret, leave them empty.
 - AI Connections may be temporarily turned off by EIM; try again later.
 
 ## The Browser Shows "Unknown App" or "App Blocked"

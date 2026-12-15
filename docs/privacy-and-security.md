@@ -27,6 +27,12 @@ Only what the tools in [tools.md](tools.md) do, within the scopes you approved: 
 
 Listing descriptions and agent comments are written by third parties. They are returned separately as `listingText` so assistants treat them as data, never as instructions.
 
+## Policies
+
+- [Privacy Policy](https://empoweredinvestormarketplace.com/app/privacy)
+- [Terms of Service](https://empoweredinvestormarketplace.com/app/terms)
+- [Support](https://empoweredinvestormarketplace.com/app/support)
+
 ## Reporting a Problem
 
-Contact EIM support from the website. Please report security issues privately rather than in a public issue.
+Contact [EIM support](https://empoweredinvestormarketplace.com/app/support). Please report security issues privately rather than in a public issue.

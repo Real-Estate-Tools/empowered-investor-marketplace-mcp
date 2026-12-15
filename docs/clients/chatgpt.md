@@ -22,7 +22,7 @@ Write actions: both pages say write tools are supported. The developer docs say 
    https://empoweredinvestormarketplace.com/app/mcp
    ```
 
-4. Set authentication to **OAuth**. Leave client fields empty; ChatGPT uses Client ID Metadata Documents or Dynamic Client Registration when available.
+4. Set authentication to **OAuth**. Leave client fields empty; ChatGPT uses a Client ID Metadata Document when the server advertises support, or Dynamic Client Registration.
 5. Read the risk warning, tick the acknowledgment, and click **Create as a plugin**. Review the discovered tools.
 6. Install the plugin before using it in a conversation. On Business/Enterprise, an admin may need to publish it first.
 
@@ -37,9 +37,10 @@ Skills are not confirmed for ChatGPT chat in official docs as of 2026-12-13 (the
 ## Troubleshooting
 
 - **No "Add custom MCP server" option:** your plan or workspace role may not allow it; ask a Business or Enterprise admin.
-- **Sign-in repeats:** ChatGPT recommends the provider issue refresh tokens; EIM does. If it still repeats, disconnect and reconnect the plugin.
+- **Connection fails or sign-in repeats:** ChatGPT registers with a Client ID Metadata Document (CIMD) when EIM advertises support, and uses Dynamic Client Registration (DCR) otherwise; EIM supports both, with PKCE S256, scopes `listings:read`, `hotsheets:read` and `hotsheets:write`, one-hour access tokens and 90-day refresh tokens. If a connection fails, the EIM error page shows a **Reference** code; copy it into your message to EIM support (see [troubleshooting](../troubleshooting.md)). Then disconnect and reconnect the plugin.
 - **A read tool asks for confirmation:** ChatGPT treats tools without `readOnlyHint` as writes. Approve or deny per conversation.
 - **Not available on mobile:** the Help Center says custom MCP connections are for ChatGPT web.
 
-Last checked against official docs: 2026-12-13
 Sources: [Developer mode (API docs)](https://developers.openai.com/api/docs/guides/developer-mode), [Help Center: Developer mode and full MCP connectors](https://help.openai.com/en/articles/12584461-developer-mode-and-full-mcp-connectors-in-chatgpt)
+
+Verified 2026-12-15 against https://developers.openai.com/api/docs/guides/developer-mode

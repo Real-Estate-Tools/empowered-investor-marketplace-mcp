@@ -6,40 +6,40 @@ Every argument `search_listings` accepts, generated from the MCP contract.
 | Argument | Type | Meaning |
 | --- | --- | --- |
 | `q` | string | Keywords (name, description, comments); state names are extracted as state filters. |
-| `state` | string | Two-letter state, or several separated by commas (any of them). |
+| `state` | string | US state as a two-letter code or full name (case-insensitive), or several separated by commas (any of them), e.g. "AZ,Texas". |
 | `city` | string | City name or slug; applied only when exactly one state is given. |
 | `propertyType` | list of string | Any of these property types. |
 | `saleStatus` | list of string | Any of these sale statuses. Default: all. |
 | `propertyFilters` | list of integer | Property filter ids from get_search_options; a listing must match all of them. |
-| `priceMin` | number | price at least this value |
-| `priceMax` | number | price at most this value |
-| `bedsMin` | integer | beds at least this value |
-| `bedsMax` | integer | beds at most this value |
-| `bathsMin` | number | baths at least this value |
-| `bathsMax` | number | baths at most this value |
-| `sqftMin` | integer | sqft at least this value |
-| `sqftMax` | integer | sqft at most this value |
-| `unitsMin` | integer | units at least this value |
-| `unitsMax` | integer | units at most this value |
-| `capRateMin` | number | capRate at least this value |
-| `capRateMax` | number | capRate at most this value |
-| `cashFlowMin` | number | cashFlow at least this value |
-| `cashFlowMax` | number | cashFlow at most this value |
-| `roiMin` | number | roi at least this value |
-| `roiMax` | number | roi at most this value |
-| `roiWithIiddMin` | number | roiWithIidd at least this value |
-| `roiWithIiddMax` | number | roiWithIidd at most this value |
-| `cocMin` | number | coc at least this value |
-| `cocMax` | number | coc at most this value |
-| `costPerSqftMin` | number | costPerSqft at least this value |
-| `costPerSqftMax` | number | costPerSqft at most this value |
-| `rentPerSqftMin` | number | rentPerSqft at least this value |
-| `rentPerSqftMax` | number | rentPerSqft at most this value |
-| `yearBuiltMin` | integer | yearBuilt at least this value |
-| `yearBuiltMax` | integer | yearBuilt at most this value |
+| `priceMin` | number | Minimum (inclusive). |
+| `priceMax` | number | Maximum (inclusive). |
+| `bedsMin` | integer | Minimum (inclusive). |
+| `bedsMax` | integer | Maximum (inclusive). |
+| `bathsMin` | number | Minimum (inclusive). |
+| `bathsMax` | number | Maximum (inclusive). |
+| `sqftMin` | integer | Minimum (inclusive). |
+| `sqftMax` | integer | Maximum (inclusive). |
+| `unitsMin` | integer | Minimum (inclusive). |
+| `unitsMax` | integer | Maximum (inclusive). |
+| `capRateMin` | number | Minimum (inclusive). |
+| `capRateMax` | number | Maximum (inclusive). |
+| `cashFlowMin` | number | Minimum (inclusive). |
+| `cashFlowMax` | number | Maximum (inclusive). |
+| `roiMin` | number | Minimum (inclusive). |
+| `roiMax` | number | Maximum (inclusive). |
+| `roiWithIiddMin` | number | Minimum (inclusive). |
+| `roiWithIiddMax` | number | Maximum (inclusive). |
+| `cocMin` | number | Minimum (inclusive). |
+| `cocMax` | number | Maximum (inclusive). |
+| `costPerSqftMin` | number | Minimum (inclusive). |
+| `costPerSqftMax` | number | Maximum (inclusive). |
+| `rentPerSqftMin` | number | Minimum (inclusive). |
+| `rentPerSqftMax` | number | Maximum (inclusive). |
+| `yearBuiltMin` | integer | Minimum (inclusive). |
+| `yearBuiltMax` | integer | Maximum (inclusive). |
 | `sort` | string | Default: the website order (newest, with showcased listings first). |
-| `page` | integer |  |
-| `pageSize` | integer | Rows per page (default 10). |
+| `page` | integer | Page number, 1-based (default 1). |
+| `pageSize` | integer | Rows per page (default 10; 10 recommended). |
 
 Page size: default 10, at most 25 rows per call.
 

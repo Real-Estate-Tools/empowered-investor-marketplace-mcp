@@ -4,8 +4,7 @@ Zed connects to remote MCP servers as context servers and supports the standard 
 
 ## Requirements
 
-- A current Zed release. Plan limits: none documented on the page checked.
-- A browser on the same computer.
+- A current Zed release and a browser on the same computer.
 
 ## Connect
 
@@ -21,23 +20,23 @@ UI: Settings > AI > MCP Servers, click **Add Server**, choose **Add Remote Serve
 }
 ```
 
-Do not add an `Authorization` header: Zed only starts OAuth when no `Authorization` header is configured.
+Do not add an `Authorization` header: Zed only starts OAuth when none is configured.
 
 ## Sign In
 
-Zed prompts you to sign in using the standard MCP OAuth flow. A browser opens at EIM: log in or sign up for a free investor account and click **Approve**. The dot next to the server name turns green with "Server is active" when it works.
+Zed prompts you to sign in with the standard MCP OAuth flow. A browser opens at EIM: log in or sign up for a free investor account and click **Approve**. The dot next to the server name turns green with "Server is active" when it works.
+
+Client registration: Zed's own docs do not name Client ID Metadata Documents (CIMD). A third-party compatibility page (Zuplo) says Zed prefers CIMD and falls back to dynamic registration and has no field for a pre-registered client ID. EIM supports both, so nothing needs configuring.
 
 Per-tool permissions use keys like `mcp:eim:create_hot_sheet`, which you can use to require confirmation for the write tools.
 
 ## Skills
 
-Agent Skills support is not confirmed in the page checked. Fallback: paste the content of a `SKILL.md` into Zed's Rules.
+Agent Skills support is not confirmed. Fallback: paste the content of a `SKILL.md` into Zed's Rules.
 
 ## Troubleshooting
 
 - **No sign-in prompt:** remove any `headers` entry from the server.
 - **Server dot not green:** hover for the tooltip; check the URL.
-- **Tools list stale:** Zed reloads tools on `notifications/tools/list_changed`; otherwise restart the server from the settings panel.
 
-Last checked against official docs: 2026-12-13
-Sources: [Zed MCP](https://zed.dev/docs/ai/mcp)
+Verified 2026-12-15 against https://zed.dev/docs/ai/mcp (via search result; page itself could not be fetched directly)
